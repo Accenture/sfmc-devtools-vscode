@@ -24,13 +24,13 @@ const { default: validation } = await load("lib/util/validations.js");
 // Check the packaged SDK's own scope provider without credentials or network access.
 const sdkManifest = JSON.parse(await fs.readFile(path.join(runtime, "node_modules/sfmc-sdk/package.json"), "utf8"));
 const { default: Auth } = await load("node_modules/sfmc-sdk/lib/auth.js");
-assert.equal(sdkManifest.version, "4.0.2");
+assert.equal(sdkManifest.version, "4.0.4");
 const scopes = Auth.prototype.getSupportedScopes.call({});
 assert(Array.isArray(scopes) && scopes.length > 0);
 assert(scopes.every(scope => typeof scope === "string" && scope.length > 0));
 const authSource = await fs.readFile(path.join(runtime, "lib/util/auth.js"), "utf8");
 assert.match(authSource, /sdk\.auth\s*\.getSupportedScopes\(\)/);
-console.log("Packaged SDK 4.0.2 scope provider and mcdev delegation passed");
+console.log("Packaged SDK 4.0.4 scope provider and mcdev delegation passed");
 
 // Generate every template, including hidden tooling files, without invoking setup/Git/npm.
 const runtimeManifest = JSON.parse(await fs.readFile(path.join(runtime, "package.json"), "utf8"));

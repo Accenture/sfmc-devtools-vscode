@@ -597,7 +597,7 @@
 		"globals": "^17.6.0",
 		"husky": "^9.1.7",
 		"lint-staged": "^16.4.0",
-		"mcdev": "10.3.0",
+		"mcdev": "10.3.1",
 		"mocha": "^11.7.5",
 		"npm-run-all": "^4.1.5",
 		"ovsx": "^0.10.10",
@@ -615,5 +615,9 @@
 		"*.{js,ts}": [
 			"eslint --fix"
 		]
+	},
+	"overrides": {
+		"diff": "^9.0.0",
+		"serialize-javascript": "^7.1.4"
 	}
 }

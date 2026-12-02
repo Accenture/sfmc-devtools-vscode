@@ -4,6 +4,43 @@ All notable changes to the **SFMC DevTools** VS Code extension are documented in
 
 Publishing is triggered automatically via GitHub Actions when a new release is created.
 
+## [3.8.1] — 2026-12-02
+
+### Changed
+
+- The bundled mcdev runtime is now **mcdev 10.3.1** with **sfmc-sdk 4.0.4** (sfmc-sdk 4.0.3 was an intermediate release). Full list: [mcdev 10.3.1 release notes](https://github.com/Accenture/sfmc-devtools/releases/tag/v10.3.1).
+- When a type or key is written after the Business Unit, mcdev now shows a deprecation notice that suggests the `-m` option instead.
+
+### Fixed
+
+Fixes that come with mcdev 10.3.1:
+
+- **Automations:** notifications with several addresses of one type deploy again, and notifications removed from the JSON are also removed in Marketing Cloud. After a deploy, the notifications of existing automations are saved in the JSON and Markdown files. Automations started by a file drop show their trigger in the Markdown file.
+- **Assets:**
+  - Asset types outside the standard retrieve list can be updated.
+  - Retrieving one asset subtype no longer also saves the subtypes it depends on.
+  - The cleanup after an update no longer deletes binary files or parent folders.
+  - A key change keeps the local binary file.
+  - Build and deploy no longer add empty lines at the start of SSJS files.
+- **Journeys and transactional messages:**
+  - A journey retrieve no longer fails completely when the triggered send of an email activity cannot be found.
+  - A redeploy is no longer blocked by push or SMS references that publishing would create.
+  - Deleting the mobile message of a transactional SMS no longer orphans its definition.
+  - Transactional definitions that cannot be read are reported instead of being dropped silently.
+- **Validation:** rules get the item's code during deploy and buildDefinition. A failing custom rule blocks the item, and a broken `.mcdev-validations.js` stops the run with one clear error. `noGuidKeys` no longer flags every `mobilePushApp`.
+- **Other:**
+  - `init` and `reloadBUs` no longer reuse an old cached session, which caused "API Permission Failed"; when that error does come from missing package permissions, mcdev now explains what to do.
+  - Deploying a data extension with `changeKeyField` works again.
+  - A failed update after a key change keeps the old file.
+  - `.mcdevrc.json` keeps the project's Prettier layout.
+- **Sign-in (sfmc-sdk 4.0.3):** stored sessions now expire correctly across processes, and token refreshes no longer resend the granted scopes as requested scopes.
+- **Security (sfmc-sdk 4.0.4):** fast-xml-parser 5.12.1 fixes two moderate denial-of-service advisories in XML parsing.
+
+### Dependencies
+
+- Bump bundled `mcdev` from 10.3.0 to 10.3.1 (sfmc-sdk 4.0.2 → 4.0.4).
+- Development tooling: `npm audit fix` (cross-spawn), and npm overrides for `diff` and `serialize-javascript` in the test runner.
+
 ## [3.8.0] — 2026-11-19
 
 ### Added
