@@ -30,7 +30,7 @@ Fixes that come with mcdev 10.3.1:
 - **Validation:** rules get the item's code during deploy and buildDefinition. A failing custom rule blocks the item, and a broken `.mcdev-validations.js` stops the run with one clear error. `noGuidKeys` no longer flags every `mobilePushApp`.
 - **Other:**
   - `init` and `reloadBUs` no longer reuse an old cached session, which caused "API Permission Failed"; when that error does come from missing package permissions, mcdev now explains what to do.
-  - Deploying a data extension with `changeKeyField` works again.
+  - Deploying a package again with `--changeKeyField` or `--changeKeyValue` after the key was already changed now warns that the item exists under its new key and says what to do.
   - A failed update after a key change keeps the old file.
   - `.mcdevrc.json` keeps the project's Prettier layout.
 - **Sign-in (sfmc-sdk 4.0.3):** stored sessions now expire correctly across processes, and token refreshes no longer resend the granted scopes as requested scopes.
