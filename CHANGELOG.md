@@ -4,6 +4,49 @@ All notable changes to the **SFMC DevTools** VS Code extension are documented in
 
 Publishing is triggered automatically via GitHub Actions when a new release is created.
 
+## [3.8.2] — 2026-12-18
+
+### Changed
+
+- The bundled mcdev runtime is now **mcdev 10.3.2** (sfmc-sdk stays at 4.0.4). Full list: [mcdev 10.3.2 release notes](https://github.com/Accenture/sfmc-devtools/releases/tag/v10.3.2). What changes in your logs and files is described in the [migration guide](https://github.com/Accenture/sfmc-devtools/wiki/03.-Updating-mcdev).
+- **Deploy with publish, schedule or run once is safer:** a journey is not published, and an automation is not scheduled or run, when it or anything it depends on failed in the same deploy. mcdev logs each skipped item with the command to run once the cause is fixed.
+- **Published transactional send journeys:** a deploy no longer updates the journey itself, which used to leave it as a draft with an inactive transactional email. mcdev updates its transactional email instead, and only when the deploy runs with `--refresh` or `--publish`; without either, such a journey is skipped.
+- `mobilePushApp` is no longer in the default type list of `createDeltaPkg`, because mcdev cannot create MobilePush applications. Run `mcdev upgrade` to apply the new list to an existing project.
+- `createDeltaPkg` no longer ends with an error when nothing changed, names the market lists and filters in its log, and runs the Git comparison once per source Business Unit.
+- Formatted HTML keeps its final line break when the code in Marketing Cloud ends with one. Expect a one-time Git change at the end of such files after the next retrieve.
+- The ESLint configuration created by mcdev also checks browser `<script>` blocks in HTML files. Run `mcdev upgrade` to get it.
+- `runOnce` is a new alias for the `execute` command of the mcdev CLI.
+
+### Fixed
+
+Fixes that come with mcdev 10.3.2:
+
+- **Journeys and transactional messages:**
+  - Removing the data extension of a live transactional journey is no longer ignored.
+  - `--changeKeyValue` and `--changeKeyField` are no longer silently ignored for a published or paused transactional journey, and `--keySuffix` is refused for journeys that already exist.
+  - Deploying an existing event whose data extension is missing no longer removes its data extension link.
+  - Pause shows the reason Marketing Cloud gave, and pause and resume no longer report an error for a journey that is already paused or already running.
+  - A journey key with a version (`key/version`) works for retrieve and validate.
+  - With several journeys in one command, versions and audit blocks are no longer mixed up.
+  - Publish and validate messages show name and key instead of the ID.
+- **Automations:**
+  - Run once only reports an automation as executed when Marketing Cloud really started a run.
+  - Automations that run only once can be scheduled when their start date is in the future.
+- **Folders and data extensions:**
+  - Unchanged folders are no longer updated, which made shared data extension folders on the parent Business Unit fail with "already exists".
+  - Template fields of a data extension are no longer reported as missing from the deploy.
+- **Build:** clear errors for an unknown market list, market or Business Unit; the temporary template folder is removed after an error; one item that fails validation no longer drops its whole type.
+- **Other:**
+  - Type and key combinations given twice are processed once.
+  - `fixKeys` fixes every given key.
+  - With `--matchName`, the old file is removed when the key changed.
+  - `--noUpdate` logs skipped updates for assets and attribute sets.
+
+### Dependencies
+
+- Bump bundled `mcdev` from 10.3.1 to 10.3.2 (with prettier 3.10.3, prettier-plugin-sfmc 2.4.0 and yargs 18.2.1).
+- Bump `prettier` from 3.10.1 to 3.10.3, so the extension and the bundled mcdev share one copy.
+
 ## [3.8.1] — 2026-12-02
 
 ### Changed
