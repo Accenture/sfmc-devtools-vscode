@@ -30,6 +30,22 @@ suite("AdminCommands", () => {
 		assert.throws(() => cmd.explainTypes({}), /\[admin_explainTypes\]/);
 	});
 
+	test("createDeltaPkg with purge true includes --purge", () => {
+		const result = cmd.run("createDeltaPkg", { range: "main", projectPath: "/project", purge: true });
+		assert.strictEqual(result.alias, "cdp");
+		assert.deepStrictEqual(result.config, [["--range main --y --noLogColors --purge", "/project"]]);
+	});
+
+	test("createDeltaPkg with purge false includes --no-purge", () => {
+		const result = cmd.run("createDeltaPkg", { range: "main", projectPath: "/project", purge: false });
+		assert.deepStrictEqual(result.config, [["--range main --y --noLogColors --no-purge", "/project"]]);
+	});
+
+	test("createDeltaPkg without purge defaults to --no-purge, so mcdev never waits for an answer", () => {
+		const result = cmd.run("createDeltaPkg", { range: "a..b", projectPath: "/project" });
+		assert.deepStrictEqual(result.config, [["--range a..b --y --noLogColors --no-purge", "/project"]]);
+	});
+
 	test("run dispatches to explainTypes", () => {
 		const result = cmd.run("explainTypes", { projectPath: "/project" });
 		assert.strictEqual(result.alias, "et");
