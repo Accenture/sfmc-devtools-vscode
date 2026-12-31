@@ -17,7 +17,7 @@ test("exact registry build dependency and optional external CLI peer coexist", a
 	assert.equal(lock.packages["node_modules/@vscode/test-cli"].version, "0.0.15");
 	assert.equal(lock.packages["node_modules/@vscode/test-cli"].engines.node, ">=22");
 	assert.equal(lock.packages["node_modules/@vscode/test-cli"].dependencies.mocha, "^11.7.6");
-	assert.equal(lock.packages["node_modules/mocha"].version, "11.8.0");
+	assert.equal(lock.packages["node_modules/mocha"].version, "11.8.2");
 	assert.equal(lock.packages["node_modules/npm-run-all"].version, "4.1.5");
 	assert.equal(lock.packages["node_modules/npm-run-all"].dependencies.minimatch, "^3.0.4");
 	assert.equal(lock.packages["node_modules/minimatch"].version, "3.1.5");
