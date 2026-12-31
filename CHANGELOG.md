@@ -4,6 +4,12 @@ All notable changes to the **SFMC DevTools** VS Code extension are documented in
 
 Publishing is triggered automatically via GitHub Actions when a new release is created.
 
+## [Unreleased]
+
+### Fixed
+
+- **mcdev: Create Delta Package** no longer waits forever in projects with markets set up. The extension now asks whether to clear the deploy folder first, as **Build** does, and passes your answer on to mcdev. A range of only spaces is no longer accepted, and mcdev no longer logs a deprecation notice about how the range is passed.
+
 ## [3.8.2] — 2026-12-18
 
 ### Changed

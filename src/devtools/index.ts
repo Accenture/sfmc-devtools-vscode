@@ -1270,18 +1270,29 @@ class DevToolsExtension {
 	}
 
 	/**
-	 * Handles the createDeltaPkg command by prompting for a git range.
+	 * Handles the createDeltaPkg command by prompting for a git range and whether to clear the
+	 * deploy folder (maps to mcdev `--purge` / `--no-purge`).
 	 */
 	async handleCreateDeltaPkgCommand(): Promise<void> {
 		try {
-			const range = await this.requestInputText(
-				"Enter git range (branch name, commit hash, or range like a..b):",
-				"main"
-			);
+			const range = (
+				await this.requestInputText("Enter git range (branch name, commit hash, or range like a..b):", "main")
+			)?.trim();
 			if (!range) return;
 
+			const purgeChoice = (await this.requestInputWithOptions(
+				[MessagesEditor.buildPurgeOptionYes, MessagesEditor.buildPurgeOptionNo],
+				MessagesEditor.buildPurgePrompt,
+				false
+			)) as string | undefined;
+			if (!purgeChoice) return;
+
 			const workspacePath = this.vscodeEditor.getWorkspace().getWorkspaceFsPath();
-			this.executeCommand("createDeltaPkg", { range, projectPath: workspacePath });
+			this.executeCommand("createDeltaPkg", {
+				range,
+				projectPath: workspacePath,
+				purge: purgeChoice === MessagesEditor.buildPurgeOptionYes
+			});
 		} catch (error) {
 			this.writeLog(this.mcdev.getPackageName(), error as string, EnumsExtension.LoggerLevel.ERROR);
 		}

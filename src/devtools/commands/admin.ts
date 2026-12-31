@@ -94,8 +94,10 @@ class AdminCommands extends Commands {
 			const range = parameters.range as string;
 			const projectPath = (parameters.projectPath as string) || "";
 			const optional: string[] = [this.retrieveFlag("skipInteraction"), this.retrieveFlag("noLogColors")];
+			// mcdev asks this question even with --y; without an answer the command would wait forever
+			optional.push(this.retrieveFlag(parameters.purge === true ? "purge" : "noPurge"));
 			if ("filter" in parameters) optional.push(`--filter ${parameters.filter}`);
-			const config = [[`${range} ${optional.join(" ")}`, projectPath]];
+			const config = [[`--range ${range} ${optional.join(" ")}`, projectPath]];
 			return { alias, config };
 		}
 		throw new Error(`[admin_createDeltaPkg]: The property 'range' is missing from parameters.`);
