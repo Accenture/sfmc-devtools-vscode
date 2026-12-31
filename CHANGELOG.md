@@ -4,7 +4,7 @@ All notable changes to the **SFMC DevTools** VS Code extension are documented in
 
 Publishing is triggered automatically via GitHub Actions when a new release is created.
 
-## [Unreleased]
+## [3.8.3] — 2026-12-31
 
 ### Fixed
 
